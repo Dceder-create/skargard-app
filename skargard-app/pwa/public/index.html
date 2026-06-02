@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Skärgård">
+  <meta name="theme-color" content="#0a1628">
+  <title>Skärgårdsassistenten</title>
+  <link rel="manifest" href="/manifest.json">
+  <link rel="apple-touch-icon" href="/icons/icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div id="app">
+    <!-- Tab bar -->
+    <nav id="tabs">
+      <button class="tab active" data-tab="chat" onclick="switchTab('chat')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
+        <span>Assistent</span>
+      </button>
+      <button class="tab" data-tab="wind" onclick="switchTab('wind')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9.59 4.59A2 2 0 1111 8H2m10.59 11.41A2 2 0 1014 16H2m15.73-8.27A2.5 2.5 0 1119.5 12H2"/></svg>
+        <span>Vind</span>
+      </button>
+      <button class="tab" data-tab="harbours" onclick="switchTab('harbours')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22V12m0 0l-4 4m4-4l4 4M20 16.5a4 4 0 01-4-4h-8a4 4 0 01-4 4"/><circle cx="12" cy="6" r="2"/></svg>
+        <span>Hamnar</span>
+      </button>
+    </nav>
+
+    <!-- Chat tab -->
+    <section id="tab-chat" class="tab-content active">
+      <header>
+        <div class="header-inner">
+          <div class="logo">⚓</div>
+          <div>
+            <h1>Skärgårdsassistenten</h1>
+            <p class="subtitle">Din personliga båtassistent</p>
+          </div>
+        </div>
+      </header>
+      <div id="messages"></div>
+      <div id="input-bar">
+        <div id="quick-actions">
+          <button class="chip" onclick="sendQuick('Hur blåser det i Sandhamn nu?')">Vind Sandhamn</button>
+          <button class="chip" onclick="sendQuick('Hur blåser det i Vaxholm?')">Vind Vaxholm</button>
+          <button class="chip" onclick="sendQuick('Sök gästhamnar nära Stockholm')">Hamnar Stockholm</button>
+          <button class="chip" onclick="sendQuick('Hur blåser det i Furusund?')">Vind Furusund</button>
+        </div>
+        <div id="input-row">
+          <textarea id="user-input" placeholder="Fråga något…" rows="1" onkeydown="handleKey(event)" oninput="autoResize(this)"></textarea>
+          <button id="send-btn" onclick="sendMessage()">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3.478 2.405a.75.75 0 00-.926.94l2.432 7.905H13.5a.75.75 0 010 1.5H4.984l-2.432 7.905a.75.75 0 00.926.94 60.519 60.519 0 0018.445-8.986.75.75 0 000-1.218A60.517 60.517 0 003.478 2.405z"/></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Wind tab -->
+    <section id="tab-wind" class="tab-content">
+      <header>
+        <div class="header-inner">
+          <h1>Vindöversikt</h1>
+          <button class="refresh-btn" onclick="loadAllWind()" id="wind-refresh">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99"/></svg>
+          </button>
+        </div>
+      </header>
+      <div id="wind-cards"></div>
+    </section>
+
+    <!-- Harbours tab -->
+    <section id="tab-harbours" class="tab-content">
+      <header>
+        <div class="header-inner">
+          <h1>Hamnar</h1>
+        </div>
+      </header>
+      <div id="harbour-search-bar">
+        <input type="text" id="harbour-input" placeholder="Sök hamn…" onkeydown="if(event.key==='Enter') searchHarbours()">
+        <button onclick="searchHarbours()">Sök</button>
+      </div>
+      <div id="harbour-results"></div>
+    </section>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
